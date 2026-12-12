@@ -549,6 +549,26 @@ They are represented following the registration template provided in {{RFC9053}}
 ~~~~~~~~~~
 {: #cose_example_ML_DSA_87_ES384 title="ML-DSA-87-ES384"}
 
+## P-384 Low-S Verification Examples
+
+The P-384 signatures in the JOSE and COSE examples above have high-S ECDSA
+components. The following low-S variants use the same keys, signing inputs,
+and ML-DSA components. To build each variant, keep the first 3309 bytes of
+the composite signature for ML-DSA-65-ES384 or the first 4627 bytes for
+ML-DSA-87-ES384. Replace the remaining bytes with the decoded
+`ecdsa_signature_der_hex` value for that algorithm and format. The replacement
+encodes the same ECDSA `r` and the scalar `n - s`, where `n` is the P-384
+group order and `s` is the value in the original example.
+
+Encode the resulting signature as unpadded base64url in the JWS signature
+segment or as a byte string in the COSE_Sign1 signature field. Both the
+original and replacement signatures are expected to verify.
+
+~~~~~~~~~~
+{::include-fold ./examples/p384-low-s.json}
+~~~~~~~~~~
+{: #p384_low_s_examples title="Low-S ECDSA components for the P-384 examples"}
+
 # Acknowledgments
 
 We thank Orie Steele for his valuable comments on this document.
