@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-10-25T02:01:27.759144+00:00",
+  "timestamp": "2026-12-13T10:33:20.510768+00:00",
   "repo": "ietf-wg-jose/draft-ietf-jose-pq-composite-sigs",
   "labels": [
     {
@@ -220,6 +220,32 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 4,
+      "id": "PR_kwDORJ8q988AAAABWUIvPw",
+      "title": "Add low-S verification vectors for the P-384 composites",
+      "url": "https://github.com/ietf-wg-jose/draft-ietf-jose-pq-composite-sigs/pull/4",
+      "state": "OPEN",
+      "author": "OR13",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Add companion low-S verification vectors for both P-384 composites in JWS and COSE_Sign1. Keep the four existing high-S examples. Each companion provides the replacement DER ECDSA component, so it reuses the published key, signing input, and ML-DSA component. No algorithm identifiers or normative requirements change.\n\nI reconstructed and verified all four low-S signatures with Bouncy Castle Java 1.87, Conscrypt 2.10.0, and jwx-go/compsig 4.1.0 using jwx for JWS and go-cose with explicit draft IDs for COSE. The OpenSSL component checks also passed. I rendered and checked the new appendix with kramdown-rfc and xml2rfc.\n",
+      "createdAt": "2026-12-12T13:41:14Z",
+      "updatedAt": "2026-12-12T13:41:15Z",
+      "baseRepository": "ietf-wg-jose/draft-ietf-jose-pq-composite-sigs",
+      "baseRefName": "main",
+      "baseRefOid": "953ec3e4a82f91d36e1356d8ee9ccbea85218d5b",
+      "headRepository": "OR13/draft-ietf-jose-pq-composite-sigs",
+      "headRefName": "or13/p384-low-s-vectors",
+      "headRefOid": "0205c1651c1cfc1cf2a42ffc9c22b727beffd57c",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
